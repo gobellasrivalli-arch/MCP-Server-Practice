@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Generate Account PDF" icon-name="standard:file">
+        <div class="slds-p-around_medium">
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-bottom_small">
+                    <lightning-icon 
+                        icon-name="utility:error" 
+                        size="x-small" 
+                        alternative-text="Error"
+                        class="slds-m-right_x-small">
+                    </lightning-icon>
+                    Error loading account data. Please refresh the page.
+                </div>
+            </template>
+            
+            <div class="slds-text-body_regular slds-m-bottom_medium">
+                Click the button below to download an HTML file containing all account details. You can then open the file in your browser and use Print to PDF to save as PDF.
+            </div>
+            
+            <lightning-button
+                variant="brand"
+                label="Generate PDF"
+                title="Generate PDF Document"
+                onclick={handleGeneratePdf}
+                icon-name="utility:download"
+                disabled={isDisabled}
+                class="slds-m-top_small">
+            </lightning-button>
+            
+            <template if:true={isGenerating}>
+                <div class="slds-m-top_small">
+                    <lightning-spinner 
+                        alternative-text="Generating PDF" 
+                        size="small">
+                    </lightning-spinner>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
